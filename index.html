@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التسامح والإبداع في الإسلام</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a5f7a;
+            --secondary-color: #159895;
+            --accent-color: #57C5B6;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --text-color: #333;
+            --gold-color: #d4af37;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Amiri', serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin: 0;
+        }
+        
+        .nav-links a {
+            display: block;
+            padding: 1rem 1.5rem;
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--accent-color);
+        }
+        
+        /* Main Content */
+        main {
+            padding: 3rem 0;
+        }
+        
+        section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        section:hover {
+            transform: translateY(-5px);
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-color);
+            position: relative;
+        }
+        
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 100px;
+            height: 2px;
+            background-color: var(--gold-color);
+        }
+        
+        h3 {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin: 1.5rem 0 1rem;
+        }
+        
+        p {
+            margin-bottom: 1.2rem;
+            text-align: justify;
+        }
+        
+        /* Quran and Hadith Styles */
+        .quran-verse, .hadith {
+            background-color: #f8f9fa;
+            border-right: 4px solid var(--gold-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .quran-verse::before, .hadith::before {
+            content: "﷽";
+            position: absolute;
+            top: -10px;
+            right: 15px;
+            background: white;
+            padding: 0 10px;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        .hadith::before {
+            content: "﴿";
+        }
+        
+        .verse-text, .hadith-text {
+            font-size: 1.3rem;
+            line-height: 2;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+        
+        .verse-reference, .hadith-reference {
+            text-align: left;
+            color: var(--secondary-color);
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+        
+        /* Cards */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, #fff, #f8f9fa);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--accent-color);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+        
+        /* Connection Section */
+        .connection-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .connection-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .connection-visual {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .islamic-pattern {
+            width: 100%;
+            height: 200px;
+            background: 
+                radial-gradient(circle at 30% 30%, var(--accent-color) 10%, transparent 11%),
+                radial-gradient(circle at 70% 70%, var(--secondary-color) 10%, transparent 11%),
+                radial-gradient(circle at 50% 20%, var(--primary-color) 10%, transparent 11%);
+            background-size: 100px 100px;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .islamic-pattern::before {
+            content: "التسامح ⇄ الإبداع";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-color), #2c3e50);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer-content p {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .copyright {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav-links a {
+                padding: 0.8rem 1rem;
+            }
+            
+            section {
+                padding: 1.5rem;
+            }
+            
+            .verse-text, .hadith-text {
+                font-size: 1.1rem;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.2s; opacity: 0; }
+        .delay-2 { animation-delay: 0.4s; opacity: 0; }
+        .delay-3 { animation-delay: 0.6s; opacity: 0; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <h1 class="fade-in">التسامح والإبداع في الإسلام</h1>
+            <p class="subtitle fade-in delay-1">منظور إسلامي يجمع بين الفضائل الإنسانية والتفوق الإبداعي</p>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="container nav-container">
+            <ul class="nav-links">
+                <li><a href="#tolerance">التسامح في الإسلام</a></li>
+                <li><a href="#creativity">الإبداع في الإسلام</a></li>
+                <li><a href="#connection">العلاقة بينهما</a></li>
+                <li><a href="#conclusion">خاتمة</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <section id="tolerance" class="fade-in delay-1">
+            <h2>التسامح في القرآن والسنة</h2>
+            <p>يعد التسامح من القيم الإسلامية الأساسية التي حث عليها القرآن الكريم وسنة النبي محمد صلى الله عليه وسلم، فهو ليس مجرد فضيلة أخلاقية بل منهج حياة يعزز التعايش والسلام الاجتماعي.</p>
+            
+            <h3>أدلة من القرآن الكريم</h3>
+            
+            <div class="quran-verse">
+                <div class="verse-text">وَلا تَسْتَوِي الْحَسَنَةُ وَلا السَّيِّئَةُ ادْفَعْ بِالَّتِي هِيَ أَحْسَنُ فَإِذَا الَّذِي بَيْنَكَ وَبَيْنَهُ عَدَاوَةٌ كَأَنَّهُ وَلِيٌّ حَمِيمٌ</div>
+                <div class="verse-reference">(سورة فصلت: الآية 34)</div>
+            </div>
+            
+            <div class="quran-verse">
+                <div class="verse-text">وَلَا تَسْتَوِي الْحَسَنَةُ وَلَا السَّيِّئَةُ ۚ ادْفَعْ بِالَّتِي هِيَ أَحْسَنُ فَإِذَا الَّذِي بَيْنَكَ وَبَيْنَهُ عَدَاوَةٌ كَأَنَّهُ وَلِيٌّ حَمِيمٌ</div>
+                <div class="verse-reference">(سورة المؤمنون: الآية 96)</div>
+            </div>
+            
+            <div class="quran-verse">
+                <div class="verse-text">خُذِ الْعَفْوَ وَأْمُرْ بِالْعُرْفِ وَأَعْرِضْ عَنِ الْجَاهِلِينَ</div>
+                <div class="verse-reference">(سورة الأعراف: الآية 199)</div>
+            </div>
+            
+            <h3>أدلة من السنة النبوية</h3>
+            
+            <div class="hadith">
+                <div class="hadith-text">"رحم الله رجلاً سمحاً إذا باع، سمحاً إذا اشترى، سمحاً إذا اقتضى"</div>
+                <div class="hadith-reference">(رواه البخاري)</div>
+            </div>
+            
+            <div class="hadith">
+                <div class="hadith-text">"إن الله رفيق يحب الرفق، ويعطي على الرفق ما لا يعطي على العنف"</div>
+                <div class="hadith-reference">(رواه مسلم)</div>
+            </div>
+            
+            <div class="hadith">
+                <div class="hadith-text">"ما كان الرفق في شيء إلا زانه، ولا نزع من شيء إلا شانه"</div>
+                <div class="hadith-reference">(رواه مسلم)</div>
+            </div>
+        </section>
+        
+        <section id="creativity" class="fade-in delay-2">
+            <h2>الإبداع في المنظور الإسلامي</h2>
+            <p>يشجع الإسلام على الإبداع والابتكار في جميع المجالات المشروعة، معتبراً أن العقل البشري أداة للتفكر والتدبر في خلق الله، مما يؤدي إلى اكتشافات واختراعات تخدم البشرية.</p>
+            
+            <h3>أدلة من القرآن الكريم</h3>
+            
+            <div class="quran-verse">
+                <div class="verse-text">وَأَنْزَلْنَا الْحَدِيدَ فِيهِ بَأْسٌ شَدِيدٌ وَمَنَافِعُ لِلنَّاسِ</div>
+                <div class="verse-reference">(سورة الحديد: الآية 25)</div>
+            </div>
+            
+            <div class="quran-verse">
+                <div class="verse-text">وَعَلَّمَ آدَمَ الْأَسْمَاءَ كُلَّهَا ثُمَّ عَرَضَهُمْ عَلَى الْمَلَائِكَةِ فَقَالَ أَنْبِئُونِي بِأَسْمَاءِ هَٰؤُلَاءِ إِنْ كُنْتُمْ صَادِقِينَ</div>
+                <div class="verse-reference">(سورة البقرة: الآية 31)</div>
+            </div>
+            
+            <div class="quran-verse">
+                <div class="verse-text">هُوَ الَّذِي جَعَلَ لَكُمُ الْأَرْضَ ذَلُولًا فَامْشُوا فِي مَنَاكِبِهَا وَكُلُوا مِنْ رِزْقِهِ وَإِلَيْهِ النُّشُورُ</div>
+                <div class="verse-reference">(سورة الملك: الآية 15)</div>
+            </div>
+            
+            <h3>أدلة من السنة النبوية</h3>
+            
+            <div class="hadith">
+                <div class="hadith-text">"إن الله يحب إذا عمل أحدكم عملاً أن يتقنه"</div>
+                <div class="hadith-reference">(رواه البيهقي)</div>
+            </div>
+            
+            <div class="hadith">
+                <div class="hadith-text">"ما من مسلم يغرس غرساً أو يزرع زرعاً فيأكل منه طير أو إنسان أو بهيمة إلا كان له به صدقة"</div>
+                <div class="hadith-reference">(رواه البخاري)</div>
+            </div>
+            
+            <h3>مجالات الإبداع في الإسلام</h3>
+            
+            <div class="cards-container">
+                <div class="card">
+                    <h3>الإبداع العلمي</h3>
+                    <p>تشجيع البحث العلمي والاكتشافات التي تفيد البشرية وتكشف عن عظمة الخالق.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>الإبداع الفني</h3>
+                    <p>الابتكار في الفنون الإسلامية من عمارة وزخرفة وخط وفنون تطبيقية تخدم الجمال والمضمون.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>الإبداع الاجتماعي</h3>
+                    <p>ابتكار حلول للمشكلات المجتمعية وتطوير أنظمة تحقق العدالة والرفاه للجميع.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="connection" class="fade-in delay-3">
+            <h2>العلاقة بين التسامح والإبداع</h2>
+            
+            <div class="connection-content">
+                <div class="connection-text">
+                    <p>يوجد ترابط عميق بين التسامح والإبداع في المنظور الإسلامي، فالتسامح يخلق بيئة آمنة ومستقرة تسمح للأفكار الإبداعية بالازدهار، بينما يؤدي الإبداع إلى حلول مبتكرة تعزز التعايش والتسامح في المجتمع.</p>
+                    
+                    <h3>كيف يعزز التسامح الإبداع؟</h3>
+                    <ul>
+                        <li>يخلق بيئة آمنة للتعبير عن الأفكار الجديدة</li>
+                        <li>يشجع على التنوع الفكري والثقافي</li>
+                        <li>يقلل من الخوف من الفشل أو النقد</li>
+                        <li>يعزز التعاون بين المختلفين</li>
+                    </ul>
+                    
+                    <h3>كيف يدعم الإبداع التسامح؟</h3>
+                    <ul>
+                        <li>يقدم حلولاً مبتكرة للصراعات</li>
+                        <li>يعزز التفاهم بين الثقافات</li>
+                        <li>يخلق قنوات اتصال جديدة</li>
+                        <li>يبني جسوراً بين المجتمعات المختلفة</li>
+                    </ul>
+                </div>
+                
+                <div class="connection-visual">
+                    <div class="islamic-pattern"></div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="conclusion">
+            <h2>خاتمة</h2>
+            <p>يجمع الإسلام بين التسامح والإبداع في رؤية متكاملة، حيث أن التسامح يخلق البيئة المناسبة لازدهار الإبداع، والإبداع بدوره يعزز قيم التسامح والتفاهم في المجتمع. هذا التكامل ينتج مجتمعات متطورة ومتوازنة تحترم التنوع وتستفيد من الطاقات الإبداعية لخدمة البشرية.</p>
+            
+            <div class="quran-verse">
+                <div class="verse-text">يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُمْ مِنْ ذَكَرٍ وَأُنْثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ إِنَّ اللَّهَ عَلِيمٌ خَبِيرٌ</div>
+                <div class="verse-reference">(سورة الحجرات: الآية 13)</div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container footer-content">
+            <p>بحث عن التسامح والإبداع في ضوء القرآن الكريم والسنة النبوية</p>
+            <p>تم إعداد هذا البحث للاستفادة من القيم الإسلامية في بناء مجتمع متسامح ومبدع</p>
+            <div class="copyright">
+                &copy; 2023 - جميع الحقوق محفوظة
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInOnScroll = function() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.style.opacity = "1";
+                        element.style.transform = "translateY(0)";
+                    }
+                });
+            };
+            
+            // Initial check
+            fadeInOnScroll();
+            
+            // Check on scroll
+            window.addEventListener('scroll', fadeInOnScroll);
+        });
+    </script>
+</body>
+</html>
